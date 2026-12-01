@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6f4ef">
+<title>POCO F3 против iPhone 12 — сравнение по фактам</title>
+<style>
+:root{
+ --bg:#f6f4ef;--surface:#fffefa;--ink:#24241f;--muted:#77766f;--line:#e7e3da;
+ --accent:#b85f43;--accent-soft:#f5e9e2;--green:#52785d;--green-soft:#eaf1eb;
+ --shadow:0 16px 48px rgba(43,38,28,.075);--radius:22px
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.68 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+button{font:inherit}
+.shell{max-width:1190px;margin:auto;padding:26px 26px 70px}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:58px;gap:12px}
+.brand{display:flex;gap:11px;align-items:center;font-weight:750;letter-spacing:-.03em}
+.logo{width:35px;height:35px;border-radius:12px;background:#282923;color:white;display:grid;place-items:center}
+.topnote{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:7px 12px;background:#ffffffa8}
+.hero{max-width:850px;margin:0 auto 40px;text-align:center;animation:rise .65s ease both}
+.eyebrow,.kicker{color:var(--accent);font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+h1{font-size:clamp(39px,6.5vw,70px);line-height:1.04;letter-spacing:-.065em;margin:15px 0 18px;font-weight:780}
+.hero p{font-size:18px;color:var(--muted);max-width:730px;margin:0 auto}
+.hero strong{color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:34px 0 48px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:17px;padding:17px 18px;transition:.24s;box-shadow:0 3px 12px #40372208}
+.stat:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.stat b{font-size:25px;letter-spacing:-.05em;display:block;line-height:1.2}
+.stat span{font-size:12px;color:var(--muted)}
+.layout{display:grid;grid-template-columns:254px minmax(0,1fr);gap:25px;align-items:start}
+.nav{position:sticky;top:18px;background:#efede7;border:1px solid #e6e1d7;border-radius:20px;padding:11px}
+.navhead{padding:9px 10px 12px;font-size:10px;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:#918d82}
+.tab{width:100%;border:0;background:transparent;color:#69685f;text-align:left;padding:10px 11px;border-radius:11px;display:flex;gap:10px;align-items:center;cursor:pointer;font-size:13px;transition:.18s}
+.tab .n{font-size:10px;color:#a49f92;width:20px}
+.tab:hover{background:#ffffffa5;color:var(--ink)}
+.tab.active{background:var(--surface);color:var(--ink);font-weight:700;box-shadow:0 3px 12px #37301a0c}
+.tab.active .n{color:var(--accent)}
+.main{min-width:0}
+.panel{display:none;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(23px,4vw,42px);box-shadow:var(--shadow);animation:fade .32s ease}
+.panel.active{display:block}
+h2{font-size:clamp(27px,4vw,40px);line-height:1.15;letter-spacing:-.05em;margin:9px 0 13px}
+h3{font-size:17px;letter-spacing:-.02em;margin:0 0 8px}
+.lead{font-size:18px;color:#5e5c54;margin:0 0 23px;max-width:790px}
+p{margin:11px 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin:20px 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:17px}
+.card p{font-size:14px;color:var(--muted);margin:0}
+.card strong{color:var(--ink)}
+.callout{padding:16px 18px;border-radius:0 14px 14px 0;border-left:3px solid var(--accent);background:#f5eee8;margin:21px 0}
+.callout.green{background:var(--green-soft);border-color:var(--green)}
+.callout b{display:block;margin-bottom:4px}
+table{width:100%;border-collapse:collapse;font-size:13px;margin:20px 0}
+th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+td:first-child{width:25%;color:var(--muted)}
+td b{color:var(--ink)}
+.tag{display:inline-block;padding:3px 8px;border-radius:999px;font-size:10px;background:#f0ede6;color:#6d685f;margin:3px 2px}
+.tag.red{background:var(--accent-soft);color:#9e4f36}
+.tag.green{background:var(--green-soft);color:#52785d}
+.example{padding:20px;border-radius:17px;background:#282923;color:#faf8f2;margin:22px 0}
+.example .label{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#dda58e;font-weight:750}
+.example p{margin:8px 0 0;font-size:16px}
+.hzgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0}
+.hzcard{border:1px solid var(--line);border-radius:16px;padding:16px;background:#fff}
+.hzhead{display:flex;justify-content:space-between;align-items:center;font-weight:700}
+.hznum{font-size:29px;letter-spacing:-.05em}
+.hzbar{height:9px;background:#ede9e0;border-radius:12px;margin:11px 0 8px;overflow:hidden}
+.hzbar span{display:block;height:100%;background:#c9bfb2;border-radius:12px}
+.hzcard.fast .hzbar span{background:var(--accent);width:100%}
+.hzcard.slow .hzbar span{width:50%}
+.frames{height:75px;border-radius:11px;background:#f3f0e9;display:flex;align-items:center;justify-content:center;gap:7px}
+.frames i{height:38px;width:6px;border-radius:5px;background:#b8ad9f;animation:slide 1.5s ease-in-out infinite}
+.fast .frames i{background:var(--accent);animation-duration:.72s}
+@keyframes slide{0%{transform:translateY(7px);opacity:.35}50%{transform:translateY(-7px);opacity:1}100%{transform:translateY(7px);opacity:.35}}
+ul{padding-left:21px}li{margin:8px 0}
+.answer{border:1px solid var(--line);border-radius:15px;margin:12px 0;overflow:hidden;background:#fff}
+.answer summary{cursor:pointer;padding:14px 16px;font-weight:700;list-style:none}
+.answer summary::-webkit-details-marker{display:none}
+.answer summary:after{content:"＋";float:right;color:var(--accent)}
+.answer[open] summary:after{content:"−"}
+.answer p{padding:0 16px 15px;margin:0;color:#626057;font-size:14px}
+.sources{font-size:12px;color:var(--muted)}
+.sources a{color:#96523d;text-underline-offset:3px}
+.controls{display:flex;justify-content:space-between;gap:10px;margin-top:19px}
+.btn{border:1px solid var(--line);background:#fff;border-radius:11px;padding:10px 14px;cursor:pointer;transition:.2s}
+.btn:hover{transform:translateY(-2px);border-color:#c89e8a}
+.btn.primary{background:#282923;border-color:#282923;color:#fff}
+.footer{text-align:center;color:#969186;font-size:12px;margin-top:32px}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.nav{position:static;display:flex;overflow-x:auto;gap:4px;padding:8px}.navhead{display:none}.tab{width:auto;flex:0 0 auto;white-space:nowrap}.tab .n{display:none}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.shell{padding:17px 13px 45px}.top{margin-bottom:40px}.topnote{display:none}.hero p{font-size:16px}.stats{gap:8px;margin:26px 0 32px}.stat{padding:13px}.stat b{font-size:21px}.grid2,.hzgrid{grid-template-columns:1fr}.panel{padding:21px 17px}table{font-size:11px}th,td{padding:9px 6px}.controls{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="top">
+ <div class="brand"><div class="logo">↗</div><span>Техника без предубеждений</span></div>
+ <div class="topnote">Две конкретные модели · факты вместо брендов</div>
+</header>
+
+<section class="hero">
+ <div class="eyebrow">POCO F3 × iPhone 12</div>
+ <h1>POCO — это не<br>«телефон второго сорта»</h1>
+ <p>Не нужно доказывать, что он лучше во всём. Достаточно посмотреть, <strong>что он реально предлагает за свои деньги</strong> и в каких характеристиках опережает iPhone 12.</p>
+</section>
+
+<section class="stats">
+ <div class="stat"><b>120 Гц</b><span>POCO F3 · экран</span></div>
+ <div class="stat"><b>60 Гц</b><span>iPhone 12 · экран</span></div>
+ <div class="stat"><b>33 Вт</b><span>POCO F3 · зарядка</span></div>
+ <div class="stat"><b>4520 мА·ч</b><span>POCO F3 · батарея, типичная ёмкость</span></div>
+</section>
+
+<div class="layout">
+<nav class="nav" aria-label="Разделы сравнения">
+ <div class="navhead">Открой нужную тему</div>
+ <button class="tab active" data-tab="thesis"><span class="n">01</span>Суть спора</button>
+ <button class="tab" data-tab="price"><span class="n">02</span>Цена и класс</button>
+ <button class="tab" data-tab="specs"><span class="n">03</span>Сравнение моделей</button>
+ <button class="tab" data-tab="hz"><span class="n">04</span>60 против 120 Гц</button>
+ <button class="tab" data-tab="chip"><span class="n">05</span>Процессоры</button>
+ <button class="tab" data-tab="battery"><span class="n">06</span>Батарея и зарядка</button>
+ <button class="tab" data-tab="stories"><span class="n">07</span>Падения и личный опыт</button>
+ <button class="tab" data-tab="water"><span class="n">08</span>Вода и аккумуляторы</button>
+ <button class="tab" data-tab="android"><span class="n">09</span>Что даёт Android</button>
+ <button class="tab" data-tab="replies"><span class="n">10</span>Ответы на возражения</button>
+ <button class="tab" data-tab="final"><span class="n">11</span>Финальная формулировка</button>
+</nav>
+
+<main class="main">
+<section class="panel active" id="thesis">
+ <div class="kicker">01 / Суть спора</div>
+ <h2>Слово «уровень» нужно сравнивать по конкретным пунктам</h2>
+ <p class="lead">Твой собеседник, похоже, воспринимает фразу «POCO на уровне iPhone» как «POCO лучше iPhone во всём». Это разные утверждения.</p>
+ <div class="grid2">
+  <div class="card"><h3>Что мы утверждаем</h3><p>POCO F3 — мощный для своего времени смартфон с AMOLED 120 Гц, Snapdragon 870, LPDDR5, UFS 3.1 и быстрой зарядкой. По некоторым ежедневным характеристикам он предлагает больше, чем iPhone 12.</p></div>
+  <div class="card"><h3>Чего мы не утверждаем</h3><p>Что F3 быстрее A14 во всех тестах, снимает лучше во всех условиях или имеет такую же защиту от воды. Для этого нет оснований.</p></div>
+ </div>
+ <div class="callout"><b>Ключевая мысль</b>Не надо доказывать «POCO лучше Apple». Надо опровергнуть другое: будто POCO заведомо несопоставим с iPhone и не может быть лучше хотя бы в отдельных важных вещах.</div>
+ <p>Если смартфон уступает в одном параметре, это не отменяет его преимущества в другом. Экран, зарядка, автономность, производительность, камера, ПО и цена — разные критерии. Их нельзя свести к одному логотипу.</p>
+</section>
+
+<section class="panel" id="price">
+ <div class="kicker">02 / Цена и позиционирование</div>
+ <h2>F3 стоил заметно дешевле — и именно поэтому его характеристики впечатляли</h2>
+ <p class="lead">iPhone 12 стартовал в США с $799. POCO F3 в Европе стартовал примерно с €349 за версию 6/128 ГБ; в первые дни действовали промоцены. Валюты и рынки разные, поэтому не нужно напрямую переводить одно в другое.</p>
+ <div class="grid2">
+  <div class="card"><h3>iPhone 12</h3><p>Премиальная модель Apple 2020 года. Высокая стартовая цена включала не только комплектующие, но и бренд, iOS, поддержку и позиционирование.</p><span class="tag">Старт: $799 в США</span></div>
+  <div class="card"><h3>POCO F3</h3><p>Модель 2021 года, созданная вокруг сильного чипа, скоростной памяти и быстрого экрана за гораздо меньшие деньги.</p><span class="tag green">Старт: около €349 в Европе</span></div>
+ </div>
+ <p><b>Амортизация</b> — снижение цены со временем. <b>Остаточная стоимость</b> — сколько можно выручить при перепродаже. <b>Ликвидность</b> — как быстро найдётся покупатель.</p>
+ <p>У iPhone часто лучше перепродажа: бренд узнаваем, спрос на б/у устройства высокий. Но это преимущество вторичного рынка, а не доказательство, что у него лучше каждый компонент.</p>
+ <div class="callout green"><b>Сильный аргумент в пользу F3</b>Смысл его сравнения с iPhone не в том, что он стоил столько же. Смысл в том, что за существенно меньшую стартовую цену он давал 120 Гц, Snapdragon 870, 5G, LPDDR5, UFS 3.1 и 33-Вт зарядку. Это сильное соотношение характеристик и цены.</div>
+</section>
+
+<section class="panel" id="specs">
+ <div class="kicker">03 / Две конкретные модели</div>
+ <h2>Вот где F3 объективно предлагает больше</h2>
+ <p class="lead">Сравниваем не весь Apple с Android, а именно iPhone 12 и POCO F3.</p>
+ <table>
+  <thead><tr><th>Параметр</th><th>iPhone 12</th><th>POCO F3</th></tr></thead>
+  <tbody>
+   <tr><td>Экран</td><td>6,1″ OLED</td><td>6,67″ AMOLED</td></tr>
+   <tr><td>Частота обновления</td><td>60 Гц</td><td><b>120 Гц</b> <span class="tag green">F3 выше</span></td></tr>
+   <tr><td>Процессор</td><td>A14 Bionic</td><td>Snapdragon 870</td></tr>
+   <tr><td>Память</td><td>NVMe-хранилище, объём зависит от версии</td><td><b>LPDDR5 + UFS 3.1</b></td></tr>
+   <tr><td>Батарея</td><td>Около 2815 мА·ч по разборкам</td><td><b>4520 мА·ч типичная</b></td></tr>
+   <tr><td>Проводная зарядка</td><td>Apple заявляла до 50% примерно за 30 минут с адаптером 20 Вт или мощнее</td><td><b>33 Вт</b>, полная зарядка около 52 минут в лабораторном тесте Xiaomi</td></tr>
+   <tr><td>Видео с основной камеры</td><td>До 4K 60 кадров/с</td><td>До 4K 30 кадров/с</td></tr>
+   <tr><td>Защита от воды</td><td>IP68</td><td>IPX3 по FAQ Xiaomi</td></tr>
+  </tbody>
+ </table>
+ <div class="callout"><b>Что следует из таблицы?</b>POCO F3 выигрывает по частоте экрана, номинальной ёмкости батареи, мощности проводной зарядки и скорости накопителя по спецификации. Это не мнение и не «фанатство» — это характеристики конкретных моделей.</div>
+ <p class="small">Ёмкость батареи в мА·ч сама по себе не предсказывает время работы: влияют экран, чип, модем, прошивка и состояние аккумулятора. Условия тестов зарядки разных производителей также могут отличаться.</p>
+</section>
+
+<section class="panel" id="hz">
+ <div class="kicker">04 / Самое наглядное отличие</div>
+ <h2>120 Гц — это не маркетинговая надпись, а вдвое более частое обновление панели</h2>
+ <p class="lead">У iPhone 12 экран 60 Гц. У POCO F3 — до 120 Гц. Это измеримая аппаратная разница.</p>
+ <div class="hzgrid">
+  <div class="hzcard slow"><div class="hzhead"><span>iPhone 12</span><span class="hznum">60 Гц</span></div><div class="small">обновление раз в ~16,7 мс</div><div class="hzbar"><span></span></div><div class="frames"><i></i><i></i><i></i></div></div>
+  <div class="hzcard fast"><div class="hzhead"><span>POCO F3</span><span class="hznum">120 Гц</span></div><div class="small">обновление раз в ~8,3 мс</div><div class="hzbar"><span></span></div><div class="frames"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+ </div>
+ <p>При прокрутке объект постоянно меняет положение. На 120 Гц экран может показать больше промежуточных положений за секунду, поэтому текст и элементы интерфейса движутся визуально плавнее и чётче.</p>
+ <div class="example"><div class="label">Пример на одинаковой странице</div><p>Два человека листают один и тот же сайт. POCO F3 в режиме 120 Гц может обновлять картинку каждые ~8,3 мс. iPhone 12 — каждые ~16,7 мс. У POCO вдвое больше возможностей для промежуточных обновлений изображения.</p></div>
+ <h3>Почему некоторым кажется, что 60 Гц на iPhone плавнее?</h3>
+ <ul>
+  <li>iOS может ровнее выдавать кадры и аккуратно настраивать анимации.</li>
+  <li>Равномерность кадров важна: неровные интервалы вызывают рывки даже при формально высокой частоте.</li>
+  <li>Отклик касания и скорость интерфейса тоже влияют на ощущение отзывчивости.</li>
+  <li>Перегруженный или плохо настроенный Android на 60 Гц тоже может дёргаться.</li>
+ </ul>
+ <div class="callout green"><b>Но физику не обойти</b>Хорошая оптимизация может сделать 60 Гц приятными, но не превращает 60-Гц панель в 120-Гц. Субъективное ощущение плавности и аппаратная частота обновления — не одно и то же.</div>
+</section>
+
+<section class="panel" id="chip">
+ <div class="kicker">05 / Производительность</div>
+ <h2>Snapdragon 870 — не слабый бюджетный процессор</h2>
+ <p class="lead">POCO F3 построен на Snapdragon 870 с графикой Adreno 650, памятью LPDDR5 и накопителем UFS 3.1. Для Android-смартфона своего поколения это мощная конфигурация.</p>
+ <div class="grid2">
+  <div class="card"><h3>Что это значит в реальности</h3><p>Быстрый запуск приложений, хорошая многозадачность, мощная графика для игр и поддержка 5G. F3 не относится к классу простых бюджетников.</p></div>
+  <div class="card"><h3>Как сравнивать честно</h3><p>A14 Bionic в среднем сильнее в пиковых CPU/GPU-бенчмарках. Но один тест процессора не измеряет весь смартфон и не отменяет экран, зарядку, память и стоимость.</p></div>
+ </div>
+ <div class="callout"><b>Не делай спор уязвимым</b>Не говори, что Snapdragon 870 быстрее A14 абсолютно во всём. Говори точнее: 870 — флагманский по классу чип Qualcomm своего поколения, а F3 — производительный смартфон, а не «дешёвый тормоз».</div>
+ <p>В играх итог зависит от самой игры, графических настроек, охлаждения, лимитов FPS и оптимизации. Сравнивать надо один и тот же игровой сценарий, а не только название процессора.</p>
+</section>
+
+<section class="panel" id="battery">
+ <div class="kicker">06 / Автономность и зарядка</div>
+ <h2>Здесь у POCO сильный набор характеристик</h2>
+ <p class="lead">У F3 типичная ёмкость аккумулятора 4520 мА·ч и комплектная зарядка 33 Вт. Xiaomi указывает около 52 минут до полной зарядки в лабораторных условиях.</p>
+ <p>У iPhone 12 аккумулятор около 2815 мА·ч по данным разборок. Apple заявляла заряд до 50% примерно за 30 минут при использовании адаптера 20 Вт или мощнее. Эти показатели нельзя напрямую сравнивать как один и тот же тест, но разница в паспортной мощности зарядки видна.</p>
+ <div class="callout green"><b>Конкретное преимущество F3</b>Более ёмкий аккумулятор по номиналу и более мощная проводная зарядка. Это особенно заметно тем, кому важно быстро пополнить заряд и не ждать долго у розетки.</div>
+ <p>Не делай ошибку и не утверждай, что 4520 мА·ч автоматически гарантируют вдвое больше экранного времени. Энергоэффективность, экран и состояние батареи тоже имеют значение.</p>
+</section>
+
+<section class="panel" id="stories">
+ <div class="kicker">07 / Личные истории</div>
+ <h2>Один случай — это пример, а не статистика</h2>
+ <p class="lead">«Мой Redmi сломался», «мой iPhone упал и выжил», «телефон пережил переезд машины» — это истории о конкретных экземплярах.</p>
+ <div class="grid2">
+  <div class="card"><h3>Что история доказывает</h3><p>Что один конкретный телефон при конкретных обстоятельствах сломался или не сломался.</p></div>
+  <div class="card"><h3>Чего она не доказывает</h3><p>Что все телефоны бренда ненадёжные или, наоборот, неубиваемые.</p></div>
+ </div>
+ <p>На результат падения влияют высота, угол, поверхность, точка удара, чехол, защитное стекло и прошлые повреждения. Без одинаковых условий нельзя объявлять победителя.</p>
+ <div class="callout"><b>Пример с iPhone 15 и фурой</b>Даже если история правдива, она не становится лабораторным испытанием и не доказывает прочность каждой модели. Один удачный случай нельзя переносить на миллионы устройств.</div>
+ <p>Чтобы сравнить надёжность, нужны повторяемые тесты или статистика ремонтов, а не два видео из интернета.</p>
+</section>
+
+<section class="panel" id="water">
+ <div class="kicker">08 / Влага и аккумуляторы</div>
+ <h2>Не путай официальную защиту и удачное совпадение</h2>
+ <div class="grid2">
+  <div class="card"><h3>iPhone 12</h3><p>Официальный рейтинг IP68: до 6 метров на срок до 30 минут в лабораторных условиях по стандарту IEC 60529.</p></div>
+  <div class="card"><h3>POCO F3</h3><p>В FAQ Xiaomi указана защита IPX3 от брызг. Это не IP68 и не разрешение погружать телефон в воду.</p></div>
+ </div>
+ <p>Если Redmi Note 8 или другой телефон без сопоставимого рейтинга пережил контакт с водой, это удача конкретного экземпляра. Но и IP68 не делает устройство водонепроницаемым навсегда: защита может снижаться из-за износа и повреждений.</p>
+ <div class="callout"><b>Про вздутие аккумуляторов</b>Литий-ионные батареи используются у Apple, Samsung и Xiaomi. Вздутие возможно у любого производителя из-за старения, нагрева, повреждений или дефекта. Нельзя объявлять это проблемой только бюджетных Android.</div>
+</section>
+
+<section class="panel" id="android">
+ <div class="kicker">09 / Что получает покупатель Android</div>
+ <h2>У Android есть не один козырь, а выбор под разные задачи</h2>
+ <ul>
+  <li><b>Высокая частота экрана:</b> 120 и 144 Гц доступны не только в самых дорогих моделях.</li>
+  <li><b>Быстрая зарядка:</b> у разных моделей есть 67, 90, 120 Вт и выше.</li>
+  <li><b>Разные форм-факторы и бюджеты:</b> от недорогих смартфонов до игровых и складных устройств.</li>
+  <li><b>Гибкая настройка:</b> больше вариантов оболочек, интерфейса и установки программ.</li>
+  <li><b>Характеристики за свои деньги:</b> можно получить быстрый экран, много памяти и производительный чип дешевле.</li>
+ </ul>
+ <p>Это не значит, что каждый Android лучше любого iPhone. Это значит, что покупатель выбирает из гораздо более широкого набора устройств, а некоторые модели дают больше определённых характеристик за ту же сумму.</p>
+ <div class="callout green"><b>Именно на этом и стоит строить аргумент</b>POCO F3 показывает, что телефон не от Apple может дать экран с более высокой частотой, большую батарею и быструю зарядку без цены iPhone.</div>
+</section>
+
+<section class="panel" id="replies">
+ <div class="kicker">10 / Ответы на типичные возражения</div>
+ <h2>Короткие ответы, которые не дают увести разговор в сторону</h2>
+ <details class="answer"><summary>«Ты сам доказал, что POCO хуже: у iPhone процессор сильнее»</summary><p>Я сравниваю не один процессор, а смартфоны целиком. A14 может выигрывать в бенчмарках, но это не отменяет 120 Гц, 33-Вт зарядку, большую батарею и более низкую стартовую цену POCO. Один параметр не заменяет весь телефон.</p></details>
+ <details class="answer"><summary>«iPhone 60 Гц плавнее, чем Android 120 Гц»</summary><p>Можно обсуждать субъективную плавность анимаций, но технически 60 Гц — это 60 обновлений в секунду, а 120 Гц — до 120. Хорошая оптимизация не удваивает частоту физической панели.</p></details>
+ <details class="answer"><summary>«iPhone дороже, значит он лучше»</summary><p>Цена зависит от бренда, позиционирования, рынка, налогов и спроса. Более высокая цена не означает, что каждая характеристика лучше. F3 изначально продавался дешевле и предлагал ряд более высоких параметров.</p></details>
+ <details class="answer"><summary>«Мой Redmi сломался»</summary><p>Это доказывает проблему конкретного экземпляра. Чтобы делать вывод обо всей линейке, нужна статистика отказов по множеству устройств.</p></details>
+ <details class="answer"><summary>«Мой iPhone пережил падение / воду / переезд машины»</summary><p>Это история об одном экземпляре. Для общего вывода нужны одинаковые условия и серия повторяемых испытаний.</p></details>
+ <details class="answer"><summary>«У POCO нет IP68»</summary><p>Верно: у iPhone 12 IP68, у POCO F3 Xiaomi указывает IPX3. Это реальное преимущество iPhone 12 по защите от воды. Но оно не отменяет других преимуществ POCO.</p></details>
+ <div class="callout"><b>Полезная тактика</b>Не спорь с очевидными фактами. Соглашайся с тем, что действительно подтверждается, и возвращай разговор к главному: у смартфона много характеристик, и F3 не проигрывает iPhone 12 во всём.</div>
+</section>
+
+<section class="panel" id="final">
+ <div class="kicker">11 / Финальная формулировка</div>
+ <h2>Вот как это лучше сказать ему</h2>
+ <div class="example"><div class="label">Готовый ответ</div><p>«Я не говорю, что POCO F3 лучше iPhone 12 абсолютно во всём. Я говорю, что его нельзя считать телефоном второго сорта только потому, что на нём написано POCO. В F3 стоит Snapdragon 870, быстрая память LPDDR5 и UFS 3.1, AMOLED-экран 120 Гц, аккумулятор 4520 мА·ч и зарядка 33 Вт. У iPhone 12 экран 60 Гц и зарядка медленнее. Да, у iPhone 12 сильнее отдельные вещи — например, A14 в пиковых тестах и официальная защита IP68. Но это не отменяет преимуществ POCO в других важных характеристиках. Поэтому правильный вывод не “iPhone во всём лучше”, а “у каждой модели свои сильные стороны, и F3 за свою цену был очень серьёзным предложением”. Если ты не можешь признать даже объективные характеристики другого телефона, это уже не сравнение техники, а защита любимого бренда».</p></div>
+ <div class="callout green"><b>Смысл спора</b>Не нужно доказывать, что POCO равен iPhone во всех тестах. Нужно показать, что POCO F3 был сильным устройством в своём ценовом сегменте и в ряде конкретных характеристик превосходил более дорогой iPhone 12. Это проверяемый и гораздо более сильный аргумент.</div>
+ <h3>Источники характеристик</h3>
+ <ul class="sources">
+  <li><a href="https://www.po.co/global/poco-f3/specs/" target="_blank" rel="noopener">POCO: официальные характеристики F3</a></li>
+  <li><a href="https://www.mi.com/global/support/faq/details/KA-07266/" target="_blank" rel="noopener">Xiaomi: FAQ по POCO F3 — зарядка, IPX3 и батарея</a></li>
+  <li><a href="https://support.apple.com/en-us/111876" target="_blank" rel="noopener">Apple: официальные характеристики iPhone 12</a></li>
+  <li><a href="https://www.apple.com/newsroom/2020/10/apple-announces-iphone-12-and-iphone-12-mini-with-5g/" target="_blank" rel="noopener">Apple: стартовая цена iPhone 12 в США</a></li>
+  <li><a href="https://www.techadvisor.com/article/743216/poco-f3-confirmed-release-date-pricing-and-spec-news.html" target="_blank" rel="noopener">Tech Advisor: стартовая цена POCO F3 в Европе</a></li>
+ </ul>
+</section>
+
+<div class="controls">
+ <button class="btn" id="prev">← Предыдущая</button>
+ <button class="btn primary" id="next">Следующая →</button>
+</div>
+</main>
+</div>
+<div class="footer">Конкретные модели. Проверяемые характеристики. Без фанатизма ни в одну сторону.</div>
+</div>
+<script>
+const tabs=[...document.querySelectorAll('.tab')],panels=[...document.querySelectorAll('.panel')];
+let index=0;
+function show(i){
+ index=(i+tabs.length)%tabs.length;
+ tabs.forEach((t,n)=>t.classList.toggle('active',n===index));
+ panels.forEach((p,n)=>p.classList.toggle('active',n===index));
+ if(innerWidth<850)tabs[index].scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});
+}
+tabs.forEach((t,i)=>t.addEventListener('click',()=>show(i)));
+document.getElementById('prev').addEventListener('click',()=>show(index-1));
+document.getElementById('next').addEventListener('click',()=>show(index+1));
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(index+1);if(e.key==='ArrowLeft')show(index-1)});
+</script>
+</body>
+</html>
